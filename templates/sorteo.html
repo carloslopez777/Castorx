@@ -1,0 +1,39 @@
+<DOCTYPE html>
+<html>
+    <head>
+        <title>Mi proyecto Castor</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+    </head>
+    <body>
+        <div class="contenedor">
+            <form action="{{ url_for("sorteos_castor") }}" method="POST">
+                <h1>Sorteos Castor</h1>
+
+                <label>Ingresa el premio total:</label>
+                <input type="number" name="value">
+
+                <label>Ingresa un primer valor:</label>
+                <input type="number" name="value1">
+
+                <label>Ingresa un segundo valor:</label>
+                <input type="number" name="value2">
+
+                <label>Ingresa un tercer valor:</label>
+                <input type="number" name="value3">
+
+                <button type="submit" class="boton-formulario">Enviar</button>      
+            </form>
+            {% if validate is none%}
+            {% if numero_ganador is not none%}
+            {% if cantidad_obtenida > 0 %}
+                <p>Felicidades, el número ganador era {{ numero_ganador }}, y ganaste {{ cantidad_obtenida }}</p>
+            {% else %}    
+                <p>Lo sentimos, no lograste ganar el premio</p>
+            {% endif %}
+            {% else %}
+                <p> El número debe ser entre 1 y 100 </p>
+            {% endif %}
+            {% endif %}
+        </div>
+    </body>
+</html>

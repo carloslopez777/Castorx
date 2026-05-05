@@ -1,0 +1,16 @@
+<DOCTYPE html>
+<html>
+    <head>
+        <title>Mi proyecto Castor</title>
+        <link rel="stylesheet" href="{{url_for('static', filename='css/styles.css')}}">
+    </head>
+    <body>
+        <div class="contenedor">
+            <h1>Bienvenido</h1>
+            <label>Ingresa tu nombre:</label>
+            <input type="text">
+            <button class="boton-formulario">Aceptar</button>
+            <a href="{{ url_for("sorteo") }}"> Haz clic aquí para ingresar al sorteo </a>
+        </div>
+    </body>
+</html>
